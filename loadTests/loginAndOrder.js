@@ -204,5 +204,6 @@ export function scenario_1() {
         },
       }
     )
+    check(response, { 'pizza JWT is valid': response => response.status.toString() === '200' })
   })
 }
