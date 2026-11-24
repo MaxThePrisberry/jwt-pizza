@@ -1,4 +1,4 @@
-import { sleep, check, group } from 'k6'
+import { sleep, check, group, fail } from 'k6'
 import http from 'k6/http'
 import jsonpath from 'https://jslib.k6.io/jsonpath/1.0.2/index.js'
 
@@ -73,7 +73,10 @@ export function scenario_1() {
         },
       }
     )
-    check(response, { 'status equals 200': response => response.status.toString() === '200' })
+    if (!check(response, { 'login status equals 200': response => response.status.toString() === '200' })) {
+      console.log(response.body)
+      fail('Login was *not* 200')
+    }
 
     vars['token1'] = jsonpath.query(response.json(), '$.token')[0]
 
