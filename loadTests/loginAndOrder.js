@@ -171,6 +171,11 @@ export function scenario_1() {
       }
     )
 
+    if (!check(response, { 'order status equals 200': response => response.status.toString() === '200' })) {
+      console.log(response.body)
+      fail('Order was *not* 200')
+    }
+
     vars['pizzaJwt'] = jsonpath.query(response.json(), '$.jwt')[0]
 
     sleep(5.9)
