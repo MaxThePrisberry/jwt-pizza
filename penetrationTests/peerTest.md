@@ -74,7 +74,7 @@ Each attack targets the production deployment over its public API. All testing w
 
 ### Yuto Kikuchi against pizza-service.deck-network.com
 
-<Paste report here>
+Yuto's self-attack records were not received before the submission deadline.
 
 ---
 
